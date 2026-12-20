@@ -1,0 +1,46 @@
+
+body {
+    background: #f1f8f3;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    width: 80%;
+    margin: 30px auto;
+}
+
+h1 {
+    color: #176b3a;
+    text-align: center;
+}
+
+h2 {
+    color: #245c3b;
+}
+
+input, select {
+    display: block;
+    width: 90%;
+    padding: 12px;
+    margin: 12px 0;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+}
+
+button {
+    background: #238b50;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    margin: 8px 0;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.waste-card {
+    background: white;
+    padding: 15px;
+    margin: 15px 0;
+    border-left: 5px solid #238b50;
+    border-radius: 8px;
+}
