@@ -15,17 +15,17 @@ function Login({ onLogin }) {
     try {
       if (isRegister) {
         const res = await axios.post(
-          "http://localhost:5000/register",
-          { name, email, password }
-        );
+    "https://smartwaste-manage.onrender.com/register",
+    { name, email, password }
+      );
 
         alert(res.data.message);
         setIsRegister(false);
       } else {
         const res = await axios.post(
-          "http://localhost:5000/login",
-          { email, password }
-        );
+    "https://smartwaste-manage.onrender.com/login",
+    { email, password }
+);
 
         alert(res.data.message);
         onLogin(res.data.user);
