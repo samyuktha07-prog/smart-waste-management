@@ -3,24 +3,35 @@ const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
 const bcrypt = require("bcryptjs");
+require("dotenv").config();
 
 const app = express();
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 
 // Middleware
 app.use(cors({ origin: "http://localhost:3000" }));
 app.use(express.json());
 
 // MongoDB Connection
-mongoose.connect("mongodb://127.0.0.1:27017/wasteDB")
+mongoose.connect(process.env.MONGO_URI)
     .then(() => console.log("MongoDB Connected Successfully"))
     .catch(err => console.log("MongoDB Error:", err));
 
 // User Schema
 const User = mongoose.model("User", new mongoose.Schema({
-    name: String,
-    email: { type: String, unique: true },
-    password: String
+    name: {
+        type: String,
+        required: true
+    },
+    email: {
+        type: String,
+        required: true,
+        unique: true
+    },
+    password: {
+        type: String,
+        required: true
+    }
 }));
 
 // Waste Schema
@@ -81,6 +92,12 @@ app.post("/login", async (req, res) => {
     try {
         const { email, password } = req.body;
 
+        if (!email || !password) {
+            return res.status(400).json({
+                message: "Email and password are required"
+            });
+        }
+
         const user = await User.findOne({ email });
 
         if (!user) {
@@ -89,10 +106,7 @@ app.post("/login", async (req, res) => {
             });
         }
 
-        const isMatch = await bcrypt.compare(
-            password,
-            user.password
-        );
+        const isMatch = await bcrypt.compare(password, user.password);
 
         if (!isMatch) {
             return res.status(401).json({
@@ -133,7 +147,6 @@ app.post("/waste", async (req, res) => {
 app.get("/waste", async (req, res) => {
     try {
         const data = await Waste.find();
-
         res.json(data);
 
     } catch (err) {
